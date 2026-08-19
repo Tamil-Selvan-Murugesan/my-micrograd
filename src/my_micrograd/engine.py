@@ -44,14 +44,17 @@ class Value:
     return self + (-other)
 
   def __rsub__(self, other):
-    return self + (-other)
+    return (-self) + other
 
   def __truediv__(self, other):
     return self * other ** -1
 
+  def __rtruediv__(self, other):
+    return (self ** -1) * other
+
   def __pow__(self, other):
     assert isinstance(other, (int, float))
-    x = self. data
+    x = self.data
     out = Value(x ** other, (self,), 'pow')
     def _backward():
       self.grad += ((other) * x ** (other-1)) * out.grad
